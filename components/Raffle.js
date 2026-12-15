@@ -125,13 +125,13 @@ export default function Raffle({ formUrl }) {
   return (
     <>
       <header className="top">
-        <img className="corner corner-left" src="/img/sheelu.webp" alt="Dr. Sheelu" />
+        <img className="corner corner-left logo" src="/img/ats-logo.webp" alt="Ameeraga Tamil Sangam (ATS)" />
         <div className="brand">
           <img className="emblem" src="/img/emblem.webp" alt="முப்பெரும் விழா – Muperum Vizha" />
           <h1>அதிர்ஷ்டக் குலுக்கல்</h1>
           <p className="tagline"><span>Lucky Draw</span><i></i><span>Top 3 Winners</span></p>
         </div>
-        <img className="corner corner-right" src="/img/ats-logo.webp" alt="Ameeraga Tamil Sangam (ATS)" />
+        <img className="corner corner-right" src="/img/sheelu.webp" alt="Dr. Sheelu" />
       </header>
 
       <div className="bar">

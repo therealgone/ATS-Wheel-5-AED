@@ -37,7 +37,8 @@ img { display: block; }
 }
 .corner { width: clamp(84px, 13vw, 150px); height: auto; }
 .corner-left { justify-self: start; }
-.corner-right { justify-self: end; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.35)); }
+.corner-right { justify-self: end; }
+.corner.logo { filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.35)); }
 
 .brand { text-align: center; max-width: 720px; }
 .emblem {
