@@ -5,15 +5,28 @@ import { parseCSV, toEntries } from '../../../lib/csv';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+// Accept any Google Sheet link (/edit, /view, with #gid=…) and turn it into the CSV export link.
+function toCsvUrl(raw) {
+  const url = raw.trim().replace(/^["']|["']$/g, '');
+  const m = url.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (!m || /\/d\/e\//.test(url)) return url;   // not a sheet link, or a "publish to web" link: use as is
+  const gid = url.match(/[#&?]gid=(\d+)/);
+  return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv${gid ? `&gid=${gid[1]}` : ''}`;
+}
+
 // GET /api/entries → paid raffle entries from the Google Sheet CSV (SHEET_CSV_URL).
 export async function GET() {
-  const url = process.env.SHEET_CSV_URL;
+  const url = process.env.SHEET_CSV_URL ? toCsvUrl(process.env.SHEET_CSV_URL) : '';
   const headers = { 'Cache-Control': 'no-store' };
 
   try {
     let csv, source;
     if (url) {
-      const r = await fetch(url, { redirect: 'follow', cache: 'no-store' });
+      let r = await fetch(url, { redirect: 'follow', cache: 'no-store' });
+      // Wrong tab number → fall back to the first tab.
+      if (r.status === 400 && /&gid=/.test(url)) {
+        r = await fetch(url.replace(/&gid=\d+/, ''), { redirect: 'follow', cache: 'no-store' });
+      }
       if (!r.ok) throw new Error(`Google Sheets responded ${r.status}`);
       csv = await r.text();
       if (/^\s*<!doctype html|^\s*<html/i.test(csv)) {
