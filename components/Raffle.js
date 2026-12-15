@@ -127,7 +127,7 @@ export default function Raffle({ formUrl }) {
       <header className="top">
         <img className="corner corner-left" src="/img/sheelu.webp" alt="Dr. Sheelu" />
         <div className="brand">
-          <img className="emblem" src="/img/emblem.webp" alt="முப்பெரும் விழா – Muperum Vizha" />
+          <img className="emblem" src="/img/emblem-red.webp" alt="முப்பெரும் விழா – Muperum Vizha" />
           <h1>அதிர்ஷ்டக் குலுக்கல்</h1>
           <p className="tagline"><span>Lucky Draw</span><i></i><span>Top 3 Winners</span></p>
         </div>
@@ -145,8 +145,8 @@ export default function Raffle({ formUrl }) {
         <div className="wheel-col">
           <div className="wheel-wrap">
             <svg className="pointer" viewBox="0 0 40 52" aria-hidden="true">
-              <path d="M20 50 L4 12 A17 17 0 1 1 36 12 Z" fill="#f6c453" stroke="#2a0622" strokeWidth="3" />
-              <circle cx="20" cy="17" r="6" fill="#2a0622" />
+              <path d="M20 50 L4 12 A17 17 0 1 1 36 12 Z" fill="#f6c453" stroke="#4d070b" strokeWidth="3" />
+              <circle cx="20" cy="17" r="6" fill="#4d070b" />
             </svg>
             <canvas ref={canvasRef} width="640" height="640" />
           </div>
@@ -183,7 +183,7 @@ export default function Raffle({ formUrl }) {
       </main>
 
       <footer>
-        <img className="festivals" src="/img/three-festivals.webp" alt="Pongal + Christmas + New Year" />
+        <img className="festivals" src="/img/three-festivals-red.webp" alt="Pongal + Christmas + New Year" />
         <p className="slogan">ஒற்றுமையில் வளர்வோம்</p>
         <p className="event">Sunday, 20 December 2026 · New Dawn Private School, Muhaisnah 4, Dubai</p>
       </footer>

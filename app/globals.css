@@ -1,15 +1,15 @@
 [hidden] { display: none !important; }
 :root {
-  --plum-900: #22041c;
-  --plum-800: #2a0622;
-  --plum-700: #3d0a32;
-  --plum-600: #561047;
-  --plum-500: #74195f;
+  --plum-900: #3a0406;
+  --plum-800: #4d070b;
+  --plum-700: #6e0b12;
+  --plum-600: #9b1119;
+  --plum-500: #c41a22;
   --gold: #f6c453;
   --gold-deep: #d99a1e;
   --gold-soft: #fbe3a1;
-  --cream: #fdf3dc;
-  --muted: #c9a9bf;
+  --cream: #fff4e0;
+  --muted: #f3bfae;
 }
 
 * { box-sizing: border-box; }
@@ -20,9 +20,12 @@ body {
   font-family: "Noto Sans Tamil", system-ui, sans-serif;
   color: var(--cream);
   background:
-    radial-gradient(620px 300px at 50% 100px, #400031 0%, #400031 45%, transparent 100%),
-    radial-gradient(900px 600px at 50% 55%, #45093a 0%, transparent 70%),
-    var(--plum-800);
+    radial-gradient(circle at 12% 18%, rgb(255 214 120 / 0.55) 0 1.5px, transparent 2.5px) 0 0 / 120px 120px,
+    radial-gradient(circle at 68% 62%, rgb(255 236 180 / 0.45) 0 1px, transparent 2px) 0 0 / 90px 90px,
+    radial-gradient(620px 300px at 50% 100px, #b3141d 0%, #a3121c 45%, transparent 100%),
+    radial-gradient(900px 600px at 50% 55%, #8a0f17 0%, transparent 70%),
+    linear-gradient(180deg, #5e090e 0%, var(--plum-800) 60%, #3a0406 100%);
+  background-attachment: fixed;
   overflow-x: hidden;
 }
 img { display: block; }
@@ -141,7 +144,7 @@ dialog {
 }
 dialog[open] { animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
 @keyframes pop { from { transform: scale(0.85); opacity: 0; } }
-dialog::backdrop { background: rgb(18 2 14 / 0.78); }
+dialog::backdrop { background: rgb(40 2 5 / 0.8); }
 dialog p { margin: 0; }
 .w-medal { font-size: 56px; line-height: 1.1; }
 .w-kicker { font-weight: 700; font-size: 20px; color: var(--gold-soft); }
