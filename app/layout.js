@@ -6,7 +6,7 @@ export const metadata = {
   icons: { icon: '/img/favicon.png' },
 };
 
-export const viewport = { themeColor: '#4d070b' };
+export const viewport = { themeColor: '#2a0622' };
 
 export default function RootLayout({ children }) {
   return (
